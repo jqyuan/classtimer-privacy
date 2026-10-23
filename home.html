@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassTimer — a countdown the whole room can read</title>
+  <meta name="description" content="ClassTimer is a free Chrome extension: a big, clear countdown that floats on top of your other windows while you keep working.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="home.html"><img src="images/icon.png" alt="">ClassTimer</a>
+    <nav aria-label="Site">
+      <a href="support.html">Support</a>
+      <a href="index.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>A countdown the whole room can read.</h1>
+        <p>A big, clear timer that floats on top of your other windows while you keep working. Others see only the time; the controls stay with you.</p>
+        <p class="note">A free extension for Google Chrome on Windows, Mac and Chromebook. The Chrome Web Store link will appear here once the listing is approved.</p>
+      </div>
+      <div class="floating" aria-hidden="true">
+        <div class="bar"></div>
+        <div class="face" id="demo">5<span class="colon">:</span>00</div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Type a number, press Enter.</h2>
+        <p>Type 5 and press Enter for a five-minute countdown. Space pauses, A adds thirty seconds, and the window shows nothing but the digits. They resize to fill it, turn amber under five minutes and red under one.</p>
+      </div>
+      <img class="shot" src="images/student-view.png" alt="The floating timer showing 12:27 in large white digits on a dark background." width="1280" height="800" loading="lazy">
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Your controls stay on your screen.</h2>
+        <p>Presets, pause, add time, a stopwatch and the floating window's size live in a Control Center the audience never sees. Hide the time with H without stopping it.</p>
+      </div>
+      <img class="shot" src="images/control-center.png" alt="The ClassTimer Control Center with a running 12:30 timer, quick-start buttons and today's bell schedule." width="1280" height="800" loading="lazy">
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Follows a bell schedule, if you have one.</h2>
+        <p>Enter your bell times once and pick the periods you teach. ClassTimer counts down to the end of each one and moves on by itself, with special days for minimum days, assemblies and holidays.</p>
+      </div>
+      <img class="shot" src="images/schedules.png" alt="The schedule editor with My periods, the weekly pattern, and bell times for each period." width="1280" height="800" loading="lazy">
+    </section>
+
+    <section class="closing">
+      <h2>Private and offline.</h2>
+      <p>No account, ads, analytics or tracking. ClassTimer works without internet, asks for a single permission, and cannot see the web pages you visit. Read the <a href="index.html">privacy policy</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>ClassTimer by EdTech</span>
+    <a href="support.html">Support</a>
+    <a href="index.html">Privacy policy</a>
+  </footer>
+
+  <script>
+    // A live demo countdown in the timer's own typeface and colours, ticking in real time.
+    const face = document.getElementById('demo');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let remaining = still ? 272 : 303;
+    function show() {
+      const m = Math.floor(remaining / 60), s = String(remaining % 60).padStart(2, '0');
+      face.replaceChildren(String(m), Object.assign(document.createElement('span'), { className: 'colon', textContent: ':' }), s);
+      face.className = 'face' + (remaining < 60 ? ' critical' : remaining < 300 ? ' warn' : '');
+    }
+    show();
+    if (!still) setInterval(() => { remaining = remaining <= 0 ? 303 : remaining - 1; show(); }, 1000);
+  </script>
+</body>
+</html>
